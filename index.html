@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Um Natal Especial para Nana ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --vinho: #4b101f;
+  --vinho-claro: #711f35;
+  --dourado: #d9b46b;
+  --creme: #fff8ed;
+  --texto: #f9eeda;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(ellipse at top, #74243a 0%, #350b18 65%, #210710 100%);
+  color: var(--texto);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#neve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.floco {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: .8;
+  animation: cair linear infinite;
+}
+
+@keyframes cair {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.container {
+  width: min(900px, 92%);
+  margin: auto;
+}
+
+.tela {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: aparecer .7s ease;
+}
+
+.tela.ativa { display: flex; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.conteudo { width: 100%; }
+
+.etiqueta {
+  color: var(--dourado);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.dourado { color: var(--dourado); }
+
+.texto {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #f1dfd3;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.botao {
+  border: 1px solid var(--dourado);
+  background: linear-gradient(135deg, #e4c47d, #b78a42);
+  color: #35101a;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .3s;
+  box-shadow: 0 8px 25px #0003;
+}
+
+.botao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #0005;
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid #d9b46b80;
+  margin-left: 8px;
+}
+
+.decoracao {
+  color: var(--dourado);
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.foto-capa {
+  width: min(310px, 80%);
+  height: 350px;
+  object-fit: cover;
+  border: 5px solid #d9b46b;
+  border-radius: 160px 160px 20px 20px;
+  margin: 25px auto;
+  display: block;
+  box-shadow: 0 15px 50px #0006;
+}
+
+.foto-capa.erro,
+.foto-card.erro {
+  background: #632039;
+  object-fit: contain;
+  color: var(--dourado);
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 35px auto;
+}
+
+.foto-card {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border: 2px solid #d9b46b80;
+  border-radius: 15px;
+  transition: .3s;
+}
+
+.foto-card:hover { transform: translateY(-7px); }
+
+.legenda {
+  color: #e8c98d;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.presentes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+.presente {
+  background: linear-gradient(145deg, #7b263d, #42101f);
+  border: 1px solid #d9b46b80;
+  border-radius: 18px;
+  padding: 30px 10px;
+  color: white;
+  min-height: 180px;
+  transition: .3s;
+  box-shadow: 0 12px 25px #0003;
+}
+
+.presente:hover:not(:disabled) {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--dourado);
+}
+
+.presente:disabled {
+  cursor: default;
+  opacity: .75;
+}
+
+.presente .emoji {
+  display: block;
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.mensagem-jogo {
+  background: #fff8ed12;
+  border: 1px solid #d9b46b55;
+  border-radius: 15px;
+  padding: 22px;
+  max-width: 600px;
+  margin: 20px auto;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.carta {
+  background: var(--creme);
+  color: #4b1b27;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: clamp(25px, 6vw, 55px);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px #0005;
+  text-align: left;
+  position: relative;
+}
+
+.carta::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #b58a4d;
+  font-size: 25px;
+}
+
+.carta p {
+  line-height: 2;
+  margin-bottom: 17px;
+  font-size: 15px;
+}
+
+.assinatura {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #8c3447;
+  margin-top: 25px;
+}
+
+.video {
+  width: min(600px, 100%);
+  border-radius: 15px;
+  margin: 25px auto;
+  border: 1px solid #d9b46b80;
+  display: block;
+  background: #250914;
+}
+
+.rodape {
+  color: #d9b46b99;
+  font-size: 12px;
+  margin-top: 50px;
+}
+
+#confetes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@media(max-width:650px) {
+  .galeria { grid-template-columns: 1fr; }
+  .foto-card { height: 360px; }
+  .presentes { gap: 9px; }
+  .presente { padding: 20px 5px; min-height: 145px; }
+  .presente .emoji { font-size: 42px; }
+  .botao-secundario { margin: 12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="neve"></div>
+<canvas id="confetes"></canvas>
+
+<!-- INÍCIO -->
+<section class="tela ativa" id="inicio">
+<div class="container conteudo">
+  <div class="decoracao">✧ ❄ ✧</div>
+  <p class="etiqueta">Uma surpresa preparada com carinho</p>
+  <h1>Um Natal<br><span class="dourado">para Nana</span></h1>
+
+  <p class="texto">
+    Algumas surpresas não precisam de grandes presentes.
+    Às vezes, tudo o que importa é saber que alguém pensou em você.
+  </p>
+
+  <button class="botao" onclick="irPara('boasvindas')">
+    Abrir minha surpresa ❤️
+  </button>
+
+  <p class="rodape">Feito especialmente para você.</p>
+</div>
+</section>
+
+<!-- BOAS-VINDAS -->
+<section class="tela" id="boasvindas">
+<div class="container conteudo">
+  <p class="etiqueta">Antes de começar...</p>
+  <h2>Oi, <span class="dourado">Nana!</span></h2>
+
+  <img src="assets/foto-capa.jpeg"
+       class="foto-capa"
+       alt="Uma lembrança especial"
+       onerror="this.classList.add('erro');this.alt='Adicione sua foto em assets/foto-capa.jpg';">
+
+  <p class="texto">
+    Hoje eu preparei uma coisinha diferente para você.
+    Sei que o Natal é uma data especial na sua vida e queria
+    fazer parte desse momento de alguma maneira.
+
+    Não sou muito bom em colocar tudo em palavras, então
+    resolvi demonstrar de um jeito diferente.
+
+    Aproveite cada surpresa. Fiz tudo pensando em você.
+  </p>
+
+  <button class="botao" onclick="irPara('memorias')">
+    Continuar ✨
+  </button>
+</div>
+</section>
+
+<!-- FOTOS -->
+<section class="tela" id="memorias">
+<div class="container conteudo">
+  <p class="etiqueta">Pequenos pedaços da nossa história</p>
+  <h2>Nossas <span class="dourado">memórias</span></h2>
+
+  <p class="texto">
+    Cada foto guarda um momento, uma história e um pedacinho
+    da nossa caminhada. Talvez sejam registros simples, mas
+    são momentos que fazem parte da nossa história e que gosto
+    de ter comigo. Que ainda venham muitas outras lembranças
+    para guardar.
+  </p>
+
+  <div class="galeria">
+    <div>
+      <img class="foto-card" src="assets/foto-1.jpeg"
+           alt="Nossa lembrança 1"
+           onerror="this.classList.add('erro');this.alt='Adicione foto-1.jpeg';">
+      <p class="legenda">Um momento especial ❤️</p>
+    </div>
+    <div>
+      <img class="foto-card" src="assets/foto-2.jpeg"
+           alt="Nossa lembrança 2"
+           onerror="this.classList.add('erro');this.alt='Adicione foto-2.jpeg';">
+      <p class="legenda">Uma lembrança para guardar</p>
+    </div>
+    <div>
+      <img class="foto-card" src="assets/foto-3.jpeg"
+           alt="Nossa lembrança 3"
+           onerror="this.classList.add('erro');this.alt='Adicione foto-3.jpeg';">
+      <p class="legenda">Que venham muitas outras</p>
+    </div>
+  </div>
+
+  <button class="botao" onclick="irPara('presentes')">
+    Tenho uma surpresa para você 🎁
+  </button>
+</div>
+</section>
+
+<!-- JOGO -->
+<section class="tela" id="presentes">
+<div class="container conteudo">
+  <p class="etiqueta">Um pequeno desafio</p>
+  <h2>Encontre o <span class="dourado">presente especial</span></h2>
+
+  <p class="texto">
+    Existem três presentes, mas somente um guarda uma surpresa
+    diferente. Escolha com carinho e descubra o que preparei!
+  </p>
+
+  <div class="presentes">
+    <button class="presente" onclick="escolherPresente(0)" id="presente0">
+      <span class="emoji">🎁</span>
+      <strong>Presente 1</strong>
+    </button>
+
+    <button class="presente" onclick="escolherPresente(1)" id="presente1">
+      <span class="emoji">🎁</span>
+      <strong>Presente 2</strong>
+    </button>
+
+    <button class="presente" onclick="escolherPresente(2)" id="presente2">
+      <span class="emoji">🎁</span>
+      <strong>Presente 3</strong>
+    </button>
+  </div>
+
+  <div class="mensagem-jogo" id="mensagemJogo">
+    Escolha um dos presentes para começar! ❤️
+  </div>
+
+  <button class="botao botao-secundario" onclick="reiniciarJogo()">
+    Embaralhar os presentes
+  </button>
+
+  <div id="continuarJogo" style="display:none;margin-top:25px;">
+    <button class="botao" onclick="irPara('carta')">
+      Descobrir a próxima surpresa ❤️
+    </button>
+  </div>
+</div>
+</section>
+
+<!-- CARTA -->
+<section class="tela" id="carta">
+<div class="container conteudo">
+  <p class="etiqueta">Uma mensagem de coração</p>
+  <h2>Para <span class="dourado">você, Nana</span></h2>
+
+  <div class="carta">
+    <h3>Querida Nana,</h3>
+
+    <p>
+      Talvez eu não seja a pessoa que encontra as palavras certas
+      em todos os momentos, mas isso não significa que eu não
+      tenha coisas bonitas para dizer.
+    </p>
+
+    <p>
+      Sei que o Natal tem um significado especial para você e,
+      mesmo sendo uma data que eu não costumo comemorar, quis
+      fazer algo diferente porque sabia que isso seria importante.
+    </p>
+
+    <p>
+      Não queria deixar esse dia passar como qualquer outro.
+      Queria que você tivesse uma surpresa, um sorriso e a
+      lembrança de que existe alguém que pensou em você com carinho.
+    </p>
+
+    <p>
+      Você é uma pessoa importante na minha vida. Gosto de
+      compartilhar momentos com você e espero que ainda tenhamos
+      muitas histórias bonitas para construir.
+    </p>
+
+    <p>
+      Que seu Natal seja cheio de paz, alegria e coisas boas.
+      Você merece!
+    </p>
+
+    <p><strong>Feliz Natal, Nana! ❤️</strong></p>
+
+    <div class="assinatura">Com carinho ❤️</div>
+  </div>
+
+  <button class="botao" onclick="irPara('final')">
+    Última surpresa ✨
+  </button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="tela" id="final">
+<div class="container conteudo">
+  <div class="decoracao">🎄 ✨ 🎄</div>
+
+  <p class="etiqueta">Uma última coisa...</p>
+  <h1>Feliz Natal,<br><span class="dourado">Nana!</span></h1>
+
+  <p class="texto">
+    Talvez não tenha sido o maior presente do mundo, mas foi
+    preparado com carinho e com uma intenção muito especial:
+    fazer você se sentir lembrada e importante.
+
+    Que nunca faltem motivos para sorrir, sonhos para realizar
+    e momentos bonitos para viver.
+
+    Espero que essa pequena surpresa tenha deixado seu dia
+    um pouquinho mais especial.
+
+    Feliz Natal! ❤️
+  </p>
+
+  <img src="assets/foto-final.jpeg"
+       class="foto-capa"
+       alt="Uma última lembrança"
+       onerror="this.classList.add('erro');this.alt='Adicione sua foto em assets/foto-final.jpeg';">
+
+  <p class="assinatura" style="color:var(--dourado)">
+    Você é importante! ❤️
+  </p>
+
+  <p class="rodape">Fim da surpresa. Mas que venham muitas outras memórias.</p>
+</div>
+</section>
+
+<!-- ÁUDIO -->
+<audio id="musica" loop>
+  <source src="assets/musica.mp3" type="audio/mpeg">
+</audio>
+
+<button id="botaoMusica"
+ style="position:fixed;bottom:20px;right:20px;z-index:30;
+ background:#d9b46b;color:#35101a;border:0;border-radius:50%;
+ width:48px;height:48px;font-size:20px;box-shadow:0 5px 20px #0005;"
+ onclick="alternarMusica()" aria-label="Tocar ou pausar música">
+ ♫
+</button>
+
+<script>
+// NAVEGAÇÃO
+function irPara(id) {
+  document.querySelectorAll('.tela').forEach(tela => {
+    tela.classList.remove('ativa');
+  });
+
+  document.getElementById(id).classList.add('ativa');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// NEVE
+const neve = document.getElementById('neve');
+
+for (let i = 0; i < 45; i++) {
+  const floco = document.createElement('span');
+  floco.className = 'floco';
+  floco.textContent = '❄';
+  floco.style.left = Math.random() * 100 + '%';
+  floco.style.fontSize = (8 + Math.random() * 12) + 'px';
+  floco.style.animationDuration = (5 + Math.random() * 9) + 's';
+  floco.style.animationDelay = (-Math.random() * 12) + 's';
+  neve.appendChild(floco);
+}
+
+// JOGO DOS PRESENTES
+let presenteEspecial = Math.floor(Math.random() * 3);
+let jogoFinalizado = false;
+
+const mensagens = [
+  'Que nunca faltem motivos para você sorrir e encontrar felicidade até nas coisas mais simples.',
+  'Quero que você nunca deixe de acreditar nos seus sonhos. Você merece viver coisas bonitas e conquistar tudo aquilo que deseja.',
+  'Esse é especial: só queria lembrar que você é importante para mim. E essa surpresa foi uma maneira de demonstrar isso.'
+];
+
+function escolherPresente(numero) {
+  if (jogoFinalizado) return;
+
+  const botao = document.getElementById('presente' + numero);
+  const mensagem = document.getElementById('mensagemJogo');
+
+  if (numero === presenteEspecial) {
+    jogoFinalizado = true;
+    botao.querySelector('.emoji').textContent = '💝';
+    botao.querySelector('strong').textContent = 'Presente especial!';
+    botao.style.border = '2px solid #e4c47d';
+
+    mensagem.innerHTML =
+      '<strong class="dourado">Você encontrou! ❤️</strong><br><br>' +
+      'O presente mais especial não está dentro de uma caixa. ' +
+      'É saber que você é alguém importante e merece ser lembrada.';
+
+    document.querySelectorAll('.presente').forEach(p => {
+      p.disabled = true;
+    });
+
+    document.getElementById('continuarJogo').style.display = 'block';
+    soltarConfetes();
+
+  } else {
+    botao.querySelector('.emoji').textContent = '🎀';
+    botao.querySelector('strong').textContent = 'Já aberto!';
+    botao.disabled = true;
+
+    const disponiveis = mensagens.filter((_, i) => i !== presenteEspecial);
+    const mensagemEscolhida = disponiveis[
+      document.querySelectorAll('.presente:disabled').length - 1
+    ] || disponiveis[0];
+
+    mensagem.textContent = mensagemEscolhida;
+  }
+}
+
+function reiniciarJogo() {
+  presenteEspecial = Math.floor(Math.random() * 3);
+  jogoFinalizado = false;
+
+  document.querySelectorAll('.presente').forEach((botao, i) => {
+    botao.disabled = false;
+    botao.style.border = '';
+    botao.innerHTML =
+      '<span class="emoji">🎁</span><strong>Presente ' + (i + 1) + '</strong>';
+  });
+
+  document.getElementById('mensagemJogo').textContent =
+    'Os presentes foram embaralhados! Escolha novamente. ❤️';
+
+  document.getElementById('continuarJogo').style.display = 'none';
+}
+
+// CONFETES
+function soltarConfetes() {
+  const canvas = document.getElementById('confetes');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particulas = Array.from({ length: 130 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -Math.random() * canvas.height,
+    tamanho: 3 + Math.random() * 5,
+    velocidade: 2 + Math.random() * 4,
+    giro: Math.random() * 6
+  }));
+
+  let frames = 0;
+
+  function animar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particulas.forEach(p => {
+      p.y += p.velocidade;
+      p.x += Math.sin(p.giro) * 1.5;
+      p.giro += .03;
+
+      ctx.fillStyle = Math.random() > .5 ? '#e4c47d' : '#fff4dc';
+      ctx.fillRect(p.x, p.y, p.tamanho, p.tamanho);
+    });
+
+    frames++;
+    if (frames < 180) requestAnimationFrame(animar);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  animar();
+}
+
+// MÚSICA
+let tocando = false;
+const musica = document.getElementById('musica');
+const botaoMusica = document.getElementById('botaoMusica');
+
+function alternarMusica() {
+  if (tocando) {
+    musica.pause();
+    botaoMusica.textContent = '♫';
+  } else {
+    musica.play().then(() => {
+      botaoMusica.textContent = 'Ⅱ';
+    }).catch(() => {
+      botaoMusica.textContent = '♫';
+    });
+  }
+
+  tocando = !tocando;
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('confetes');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
